@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Student System
 
-## Getting Started
+A university student-management web app built with Next.js. It covers the
+day-to-day records a faculty office deals with — students, professors,
+departments, courses, exams and graduation projects — behind a login, with a
+dashboard for each role.
 
-First, run the development server:
+## What's inside
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Students & professors** — profiles and management pages
+  (`/dashboard/students`, `/dashboard/professors`)
+- **Departments & courses** — department list and course pages, with
+  enrollments connecting students to courses
+- **Exams** — exam pages with per-student results
+- **Graduation projects** — projects with their members and supervising
+  professors
+- **Chats** — messaging between users (`/dashboard/chats`)
+- **Reports** — generated reports by type and record
+- **Auth** — registration and login with NextAuth (credentials), passwords
+  hashed with bcrypt
+- **Chatbot widget** — an in-app help button/drawer
+
+## Tech stack
+
+- [Next.js 15](https://nextjs.org) (App Router) + React 19 + TypeScript
+- [Prisma](https://www.prisma.io) ORM with MongoDB
+- [NextAuth](https://next-auth.js.org) for authentication
+- [MUI](https://mui.com) + Tailwind CSS 4 for the UI
+- TanStack React Query, Axios, Recharts, Framer Motion
+
+## Getting started
+
+1. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Create your environment file from the example and fill in real values:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   | Variable          | What it's for                                  |
+   | ----------------- | ---------------------------------------------- |
+   | `DATABASE_URL`    | MongoDB connection string used by Prisma       |
+   | `NEXTAUTH_SECRET` | Secret used to sign NextAuth session tokens    |
+   | `NEXTAUTH_URL`    | Base URL of the app (e.g. `http://localhost:3000`) |
+
+3. Generate the Prisma client:
+
+   ```bash
+   npx prisma generate
+   ```
+
+4. Run the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+   Open [http://localhost:3000](http://localhost:3000).
+
+## Scripts
+
+| Script          | Description                                  |
+| --------------- | -------------------------------------------- |
+| `npm run dev`   | Start the dev server (Turbopack)             |
+| `npm run build` | Generate Prisma client, then production build |
+| `npm start`     | Start the production server                  |
+
+## API overview
+
+Route handlers live under `src/app/api/`:
+
+| Route                                  | Purpose                              |
+| -------------------------------------- | ------------------------------------ |
+| `/api/auth/register`, `/api/auth/[...nextauth]` | Registration and NextAuth login |
+| `/api/students`, `/api/students/[id]`  | Student records                      |
+| `/api/professors`, `/api/professors/[id]` | Professor records                 |
+| `/api/departments`, `/api/departments/[id]` | Departments                    |
+| `/api/courses`, `/api/courses/[id]`    | Courses                              |
+| `/api/enrollments`                     | Student course enrollments           |
+| `/api/exams`, `/api/exams/[id]`, `/api/exams/[id]/results` | Exams and results |
+| `/api/graduation`, `/api/graduation/[id]` (+ `/members`, `/professors`) | Graduation projects |
+| `/api/messages`                        | Chat messages                        |
+| `/api/reports`, `/api/reports/[type]/[id]` | Reports                          |
+| `/api/tables`, `/api/tables/[id]`      | Timetable tables                     |
+
+## Project structure
+
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+prisma/schema.prisma   Database schema (MongoDB)
+src/app/               Pages (App Router) and API route handlers
+src/app/dashboard/     Dashboard pages per section
+src/components/        UI components (layout, dashboards, chatbot)
+src/lib/               Prisma client and auth helpers
+```
